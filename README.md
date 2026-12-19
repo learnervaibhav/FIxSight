@@ -22,12 +22,6 @@ git lfs pull                        # only if the clone happened before LFS was 
 docker compose up --build
 ```
 
-| URL | What |
-|---|---|
-| http://localhost:8080 | Dashboard |
-| http://localhost:8000/docs | API (Swagger) |
-| `localhost:5434` | Postgres (`fixsight` / `fixsight`), change with `FIXSIGHT_DB_PORT` |
-
 On first start the backend container waits for Postgres, runs migrations, trains models if `ml_models/` is missing (a few minutes), and seeds 10 owners, 15 vehicles, 10 Delhi NCR service centers and 24 h of telemetry. Data persists in the `pgdata` volume. `docker compose down -v` wipes it.
 
 **Secrets (optional).** Compose reads `app/core/.env` if present (template: `.env.example`):
